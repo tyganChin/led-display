@@ -1,0 +1,420 @@
+{
+  "jonesy.gif": {
+    "wins": [
+      {
+        "text": "WINS:",
+        "x": 4,
+        "x_end": 40,
+        "y": 7,
+        "color": "white",
+        "spacing": 2
+      },
+      {
+        "text": "",
+        "x": 4,
+        "x_end": 40,
+        "y": 18,
+        "color": "white",
+        "spacing": 2
+      }
+    ],
+    "winRate": [
+      {
+        "text": "WIN%",
+        "x": 4,
+        "x_end": 40,
+        "y": 7,
+        "color": "white",
+        "spacing": 2
+      },
+      {
+        "text": "",
+        "x": 4,
+        "x_end": 40,
+        "y": 18,
+        "color": "white",
+        "spacing": 2
+      }
+    ],
+    "kills": [
+      {
+        "text": "KILLS:",
+        "x": 4,
+        "x_end": 40,
+        "y": 7,
+        "color": "white",
+        "spacing": 1
+      },
+      {
+        "text": "",
+        "x": 4,
+        "x_end": 40,
+        "y": 18,
+        "color": "white",
+        "spacing": 1
+      }
+    ],
+    "kd": [
+      {
+        "text": "KD:",
+        "x": 4,
+        "x_end": 40,
+        "y": 7,
+        "color": "white",
+        "spacing": 2
+      },
+      {
+        "text": "",
+        "x": 4,
+        "x_end": 40,
+        "y": 18,
+        "color": "white",
+        "spacing": 2
+      }
+    ],
+    "timePlayed": [
+      {
+        "text": "-d.",
+        "x": 4,
+        "x_end": 40,
+        "y": 12,
+        "color": "white",
+        "spacing": 1
+      },
+      {
+        "text": "-hr.",
+        "x": 4,
+        "x_end": 40,
+        "y": 21,
+        "color": "white",
+        "spacing": 1
+      },
+      {
+        "text": "PLAYED",
+        "x": 4,
+        "x_end": 40,
+        "y": 3,
+        "color": "white",
+        "spacing": 1
+      }
+    ]
+  },
+  "lisa.gif": {
+    "wins": [
+      {
+        "text": "WINS:",
+        "x": 0,
+        "x_end": 30,
+        "y": 7,
+        "color": "black",
+        "spacing": 1
+      },
+      {
+        "text": "",
+        "x": 0,
+        "x_end": 30,
+        "y": 18,
+        "color": "black",
+        "spacing": 1
+      }
+    ],
+    "winRate": [
+      {
+        "text": "WIN%",
+        "x": 0,
+        "x_end": 30,
+        "y": 7,
+        "color": "black",
+        "spacing": 1
+      },
+      {
+        "text": "",
+        "x": 0,
+        "x_end": 30,
+        "y": 18,
+        "color": "black",
+        "spacing": 1
+      }
+    ],
+    "kills": [
+      {
+        "text": "KILLS",
+        "x": 0,
+        "x_end": 30,
+        "y": 18,
+        "color": "black",
+        "spacing": 1
+      },
+      {
+        "text": "",
+        "x": 0,
+        "x_end": 30,
+        "y": 7,
+        "color": "black",
+        "spacing": 1
+      }
+    ],
+    "kd": [
+      {
+        "text": "KD:",
+        "x": 0,
+        "x_end": 30,
+        "y": 7,
+        "color": "black",
+        "spacing": 2
+      },
+      {
+        "text": "",
+        "x": 0,
+        "x_end": 30,
+        "y": 18,
+        "color": "black",
+        "spacing": 2
+      }
+    ],
+    "timePlayed": [
+      {
+        "text": "-d.",
+        "x": 0,
+        "x_end": 30,
+        "y": 12,
+        "color": "black",
+        "spacing": 1
+      },
+      {
+        "text": "-h.",
+        "x": 0,
+        "x_end": 30,
+        "y": 21,
+        "color": "black",
+        "spacing": 1
+      },
+      {
+        "text": "TIME",
+        "x": 0,
+        "x_end": 30,
+        "y": 3,
+        "color": "black",
+        "spacing": 1
+      }
+    ]
+  },
+  "map.gif": [
+    {
+      "text": "Season ",
+      "x": 0,
+      "x_end": 64,
+      "y": 6,
+      "color": "white",
+      "spacing": 1
+    },
+    {
+      "text": "",
+      "x": 0,
+      "x_end": 64,
+      "y": 19,
+      "color": "white",
+      "spacing": 1
+    }
+  ],
+  "shop_skin.gif": [
+    {
+      "text": "",
+      "x": 1,
+      "y": 4,
+      "color": "white",
+      "size": 1,
+      "spacing": 1,
+      "box_width": 32,
+      "box_height": 26
+    }
+  ],
+  "namecard.gif": [
+    {
+      "text": "",
+      "x": 1,
+      "y": 4,
+      "color": "white",
+      "size": 1,
+      "spacing": 2,
+      "box_width": 62,
+      "box_height": 24,
+      "vertical_align": "center"
+    }
+  ],
+  "rank_background.gif": [
+    {
+      "text": "",
+      "x": 8,
+      "y": 23,
+      "color": "white",
+      "size": 1
+    },
+    {
+      "text": "",
+      "x": 30,
+      "y": 23,
+      "color": "white",
+      "size": 1
+    },
+    {
+      "text": "",
+      "x": 52,
+      "y": 23,
+      "color": "white",
+      "size": 1
+    }
+  ],
+  "hero_ranking.gif": [
+    {
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "box_width": 64,
+      "box_height": 32,
+      "color": "white",
+      "size": 1,
+      "spacing": 1
+    },
+    {
+      "text": "",
+      "x": 0,
+      "y": 25,
+      "box_width": 23,
+      "box_height": 8,
+      "color": "gold",
+      "size": 1
+    },
+    {
+      "text": "",
+      "x": 20,
+      "y": 25,
+      "box_width": 24,
+      "box_height": 8,
+      "color": "silver",
+      "size": 1
+    },
+    {
+      "text": "",
+      "x": 41,
+      "y": 25,
+      "box_width": 23,
+      "box_height": 8,
+      "color": "bronze",
+      "size": 1
+    }
+  ],
+  "hero_stats.gif": [
+    {
+      "text": "K/D:",
+      "x": 25,
+      "y": 8,
+      "color": "orange",
+      "size": 1,
+      "spacing": 1
+    },
+    {
+      "text": "WNS:",
+      "x": 25,
+      "y": 16,
+      "color": "cyan",
+      "size": 1,
+      "spacing": 1
+    },
+    {
+      "text": "HRS:",
+      "x": 25,
+      "y": 24,
+      "color": "gold",
+      "size": 1,
+      "spacing": 1
+    },
+    {
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "box_width": 64,
+      "box_height": 8,
+      "color": "eggshell",
+      "size": 1
+    }
+  ],
+  "overwatch_map.gif": [
+    {
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "box_width": 64,
+      "box_height": 32,
+      "vertical_align": "center",
+      "color": "eggshell",
+      "size": 1
+    }
+  ],
+  "overwatch_stat_1": [
+    {
+      "text": "",
+      "x": 0,
+      "y": 1,
+      "box_width": 64,
+      "box_height": 8,
+      "vertical_align": "center",
+      "color": "eggshell",
+      "size": 1
+    },
+    {
+      "text": "",
+      "x": 0,
+      "y": 8,
+      "box_width": 32,
+      "box_height": 24,
+      "vertical_align": "center",
+      "color": "eggshell",
+      "size": 1
+    }
+  ],
+  "overwatch_stat_2": [
+    {
+      "text": "",
+      "x": 0,
+      "y": 1,
+      "box_width": 64,
+      "box_height": 8,
+      "vertical_align": "center",
+      "color": "eggshell",
+      "size": 1
+    },
+    {
+      "text": "",
+      "x": 0,
+      "y": 8,
+      "box_width": 32,
+      "box_height": 24,
+      "vertical_align": "center",
+      "color": "eggshell",
+      "size": 1
+    }
+  ],
+  "overwatch_stat_3": [
+    {
+      "text": "",
+      "x": 0,
+      "y": 1,
+      "box_width": 64,
+      "box_height": 8,
+      "vertical_align": "center",
+      "color": "eggshell",
+      "size": 1
+    },
+    {
+      "text": "",
+      "x": 32,
+      "y": 8,
+      "box_width": 32,
+      "box_height": 24,
+      "vertical_align": "center",
+      "color": "eggshell",
+      "size": 1
+    }
+  ]
+}

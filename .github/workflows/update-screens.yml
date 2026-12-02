@@ -9,6 +9,9 @@ on:
   schedule:
     - cron: '0 */6 * * *'
 
+  permissions:
+    contents: write
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -17,10 +20,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run update script
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
         run: |
-          echo "Updating LED screens..."
-          # Your Python script goes here
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run update script
+        env:
+          FORTNITE_API_KEY: ${{ secrets.FORTNITE_API_KEY }}
+          API_FORTNITE_KEY: ${{ secrets.API_FORTNITE_KEY }}
+        run: python3 src/update_screens.py
 
       - name: Commit and push changes
         run: |

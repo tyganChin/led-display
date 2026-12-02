@@ -2,26 +2,111 @@
     "default_time": 15,
     "brightness": 50,
     "shuffle": true,
-    "screens": 
-        [
-            {
-                "visible": true,
-                "static": true,
-                "screen": "screens/sam.gif"
-            },
-            {
-                "visible": true,
-                "screen": "screens/smile.gif",
-                "time": 10
-            },
-            {
-                "visible": true,
-                "screen": "screens/fortnite.gif"
-            },
-            {
-                "visible": true,
-                "screen": "screens/cat.gif",
-                "time": 20
-            }
-        ]
+    "screens": [
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/life_sam.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/fortnite_lisa.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/life_dat.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/overwatch_rank.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/fortnite_scene.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/overwatch_stat_1.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/nintendo_toad.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/fun_smile.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/overwatch_stat_2.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/overwatch_map.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/overwatch_stat_3.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/overwatch_scene.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/fortnite_map.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/nintendo_mario.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/fun_cat.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/fortnite_shop_skin.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/overwatch_tagline.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/overwatch_hero_ranking.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/overwatch_hero_stats.gif"
+        },
+        {
+            "visible": true,
+            "static": true,
+            "screen": "screens/life_pippy.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/fortnite_jonesy.gif"
+        }
+    ]
 }
