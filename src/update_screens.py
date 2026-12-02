@@ -77,7 +77,7 @@ def update_screens():
     input = {
         "source": fortnite_player['mapURL'],
         "is_url": True,
-        "name": "map",
+        "name": "fortnite/map",
         "x_offset": 0,
         "y_offset": 100,
     }
@@ -98,7 +98,7 @@ def update_screens():
     input = {
         "source": fortnite_player['skinData']['image'],
         "is_url": True,
-        "name": "shop_skin_icon",
+        "name": "fortnite/shop_skin_icon",
         "x_offset": 0,
         "y_offset": 0,
         "width": 30,
@@ -326,4 +326,3 @@ def update_screens():
             f"screens/overwatch_stat_{stat_num}.gif",
             text_overlays[f'overwatch_stat_{stat_num}']
         )
-        
