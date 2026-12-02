@@ -36,6 +36,9 @@ jobs:
           API_FORTNITE_KEY: ${{ secrets.API_FORTNITE_KEY }}
         run: python3 src/update_screens.py
 
+      - name: Update README
+        run: python3 scripts/update_readme.py
+
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
