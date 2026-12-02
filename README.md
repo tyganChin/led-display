@@ -1,86 +1,56 @@
 # LED Display Screens
 
-### Fortnite Jonesy
+<table><tr>
+<td align="center"><h3>Fortnite Jonesy</h3><img src="screens/fortnite_jonesy.gif" width="100%"></td>
+<td align="center"><h3>Fortnite Lisa</h3><img src="screens/fortnite_lisa.gif" width="100%"></td>
+</tr></table>
 
-![Fortnite Jonesy](screens/fortnite_jonesy.gif)
+<table><tr>
+<td align="center"><h3>Fortnite Map</h3><img src="screens/fortnite_map.gif" width="100%"></td>
+<td align="center"><h3>Fortnite Scene</h3><img src="screens/fortnite_scene.gif" width="100%"></td>
+</tr></table>
 
-### Fortnite Lisa
+<table><tr>
+<td align="center"><h3>Fortnite Shop Skin</h3><img src="screens/fortnite_shop_skin.gif" width="100%"></td>
+<td align="center"><h3>Fun Cat</h3><img src="screens/fun_cat.gif" width="100%"></td>
+</tr></table>
 
-![Fortnite Lisa](screens/fortnite_lisa.gif)
+<table><tr>
+<td align="center"><h3>Fun Smile</h3><img src="screens/fun_smile.gif" width="100%"></td>
+<td align="center"><h3>Life Dat</h3><img src="screens/life_dat.gif" width="100%"></td>
+</tr></table>
 
-### Fortnite Map
+<table><tr>
+<td align="center"><h3>Life Pippy</h3><img src="screens/life_pippy.gif" width="100%"></td>
+<td align="center"><h3>Life Sam</h3><img src="screens/life_sam.gif" width="100%"></td>
+</tr></table>
 
-![Fortnite Map](screens/fortnite_map.gif)
+<table><tr>
+<td align="center"><h3>Nintendo Mario</h3><img src="screens/nintendo_mario.gif" width="100%"></td>
+<td align="center"><h3>Nintendo Toad</h3><img src="screens/nintendo_toad.gif" width="100%"></td>
+</tr></table>
 
-### Fortnite Scene
+<table><tr>
+<td align="center"><h3>Overwatch Hero Ranking</h3><img src="screens/overwatch_hero_ranking.gif" width="100%"></td>
+<td align="center"><h3>Overwatch Hero Stats</h3><img src="screens/overwatch_hero_stats.gif" width="100%"></td>
+</tr></table>
 
-![Fortnite Scene](screens/fortnite_scene.gif)
+<table><tr>
+<td align="center"><h3>Overwatch Map</h3><img src="screens/overwatch_map.gif" width="100%"></td>
+<td align="center"><h3>Overwatch Rank</h3><img src="screens/overwatch_rank.gif" width="100%"></td>
+</tr></table>
 
-### Fortnite Shop Skin
+<table><tr>
+<td align="center"><h3>Overwatch Scene</h3><img src="screens/overwatch_scene.gif" width="100%"></td>
+<td align="center"><h3>Overwatch Stat 1</h3><img src="screens/overwatch_stat_1.gif" width="100%"></td>
+</tr></table>
 
-![Fortnite Shop Skin](screens/fortnite_shop_skin.gif)
+<table><tr>
+<td align="center"><h3>Overwatch Stat 2</h3><img src="screens/overwatch_stat_2.gif" width="100%"></td>
+<td align="center"><h3>Overwatch Stat 3</h3><img src="screens/overwatch_stat_3.gif" width="100%"></td>
+</tr></table>
 
-### Fun Cat
-
-![Fun Cat](screens/fun_cat.gif)
-
-### Fun Smile
-
-![Fun Smile](screens/fun_smile.gif)
-
-### Life Dat
-
-![Life Dat](screens/life_dat.gif)
-
-### Life Pippy
-
-![Life Pippy](screens/life_pippy.gif)
-
-### Life Sam
-
-![Life Sam](screens/life_sam.gif)
-
-### Nintendo Mario
-
-![Nintendo Mario](screens/nintendo_mario.gif)
-
-### Nintendo Toad
-
-![Nintendo Toad](screens/nintendo_toad.gif)
-
-### Overwatch Hero Ranking
-
-![Overwatch Hero Ranking](screens/overwatch_hero_ranking.gif)
-
-### Overwatch Hero Stats
-
-![Overwatch Hero Stats](screens/overwatch_hero_stats.gif)
-
-### Overwatch Map
-
-![Overwatch Map](screens/overwatch_map.gif)
-
-### Overwatch Rank
-
-![Overwatch Rank](screens/overwatch_rank.gif)
-
-### Overwatch Scene
-
-![Overwatch Scene](screens/overwatch_scene.gif)
-
-### Overwatch Stat 1
-
-![Overwatch Stat 1](screens/overwatch_stat_1.gif)
-
-### Overwatch Stat 2
-
-![Overwatch Stat 2](screens/overwatch_stat_2.gif)
-
-### Overwatch Stat 3
-
-![Overwatch Stat 3](screens/overwatch_stat_3.gif)
-
-### Overwatch Tagline
-
-![Overwatch Tagline](screens/overwatch_tagline.gif)
+<table><tr>
+<td align="center"><h3>Overwatch Tagline</h3><img src="screens/overwatch_tagline.gif" width="100%"></td>
+</tr></table>
 
