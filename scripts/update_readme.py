@@ -11,23 +11,11 @@ with open("README.md", "w") as f:
     for i in range(0, len(screens), 2):
         row = screens[i:i + 2]
 
-        f.write(
-            '<table width="100%">\n'
-            '<tr>\n'
-            '<td width="50%" valign="top">\n'
-        )
+        f.write('<p align="left">\n')
 
-        for j, screen in enumerate(row):
-            name = " ".join(
-                os.path.splitext(screen)[0].split("_")[1:]
-            ).title()
-
-            f.write(f'<h3>{name}</h3>\n')
+        for screen in row:
             f.write(
-                f'<img src="screens/{screen}" width="80%">\n'
+                f'  <img src="screens/{screen}" width="45%">\n'
             )
 
-            if j == 0 and len(row) == 2:
-                f.write('</td>\n<td width="50%" valign="top">\n')
-
-        f.write('</td>\n</tr>\n</table>\n\n')
+        f.write('</p>\n\n')
