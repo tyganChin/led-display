@@ -326,3 +326,6 @@ def update_screens():
             f"screens/overwatch_stat_{stat_num}.gif",
             text_overlays[f'overwatch_stat_{stat_num}']
         )
+
+if __name__ == "__main__":
+    update_screens()
