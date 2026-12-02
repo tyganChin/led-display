@@ -1,9 +1,11 @@
 import os
+import random
 
 screens = sorted([
     file for file in os.listdir("screens/")
     if file.lower().endswith(".gif")
 ])
+random.shuffle(screens)
 
 with open("README.md", "w") as f:
     f.write("# LED Display Screens\n\n")
