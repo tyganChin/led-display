@@ -1,2 +1,4 @@
 secrets.json
 trash.txt
+"**/.DS_Store"
+**/__pycache__/
