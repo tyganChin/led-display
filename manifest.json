@@ -107,6 +107,11 @@
             "visible": true,
             "static": false,
             "screen": "screens/fortnite_jonesy.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/life_SamTygan.gif"
         }
     ]
 }
