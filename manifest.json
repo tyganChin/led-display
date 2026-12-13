@@ -112,6 +112,11 @@
             "visible": true,
             "static": false,
             "screen": "screens/life_SamTygan.gif"
+        },
+        {
+            "visible": true,
+            "static": false,
+            "screen": "screens/life_poncho.gif"
         }
     ]
 }
