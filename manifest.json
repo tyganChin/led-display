@@ -30,7 +30,7 @@
         },
         {
             "visible": true,
-            "static": true,
+            "static": false,
             "screen": "screens/overwatch_stat_1.gif"
         },
         {
@@ -45,7 +45,7 @@
         },
         {
             "visible": true,
-            "static": true,
+            "static": false,
             "screen": "screens/overwatch_stat_2.gif"
         },
         {
@@ -55,7 +55,7 @@
         },
         {
             "visible": true,
-            "static": true,
+            "static": false,
             "screen": "screens/overwatch_stat_3.gif"
         },
         {

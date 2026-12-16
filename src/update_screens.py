@@ -133,32 +133,50 @@ def update_screens():
     overwatch_player = get_overwatch_data(OVERWATCH_ID, PLATFORM, GAMEMODE)
 
     # namecard background
-    if overwatch_player['namecard'] != None:
+    if overwatch_player.get('namecard') is not None:
         alignments = [-400, 0, 400]
         input = {
             "source": overwatch_player['namecard'],
             "is_url": True,
             "name": "overwatch/namecard",
-            "x_offset": alignments[random.randint(0, len(alignments) - 1)],
+            "x_offset": random.choice(alignments),
             "y_offset": 0
         }
         convert_image(**input)
 
-    # title
-    text_overlays['namecard.gif'][0]['text'] = overwatch_player['title']
-    overlay_text_on_gif(
-        "assets/images/overwatch/namecard.gif",
-        "screens/overwatch_tagline.gif",
-        text_overlays['namecard.gif']
-    )
+        if overwatch_player.get('title') is not None:
+            text_overlays['namecard.gif'][0]['text'] = overwatch_player['title']
+            overlay_text_on_gif(
+                "assets/images/overwatch/namecard.gif",
+                "screens/overwatch_tagline.gif",
+                text_overlays['namecard.gif']
+            )
+
 
     # ranks
-    ranks = [['tank', overwatch_player['tank']], ["damage", overwatch_player['damage']], ['support', overwatch_player['support']]]
-    for i in range(len(ranks)):
+    ranks = [
+        ['tank', overwatch_player.get('tank')],
+        ['damage', overwatch_player.get('damage')],
+        ['support', overwatch_player.get('support')]
+    ]
+
+    rank_overlays = []
+    rank_text_overlays = []
+
+    rank_positions = {
+        'tank': (1, 11),
+        'damage': (23, 11),
+        'support': (45, 11)
+    }
+
+    for role, rank in ranks:
+        if rank is None or rank.get('rank_icon') is None:
+            continue
+
         input = {
-            "source": ranks[i][1]['rank_icon'],
+            "source": rank['rank_icon'],
             "is_url": True,
-            "name": f"overwatch/ranks/{ranks[i][0]}_rank_icon",
+            "name": f"overwatch/ranks/{role}_rank_icon",
             "x_offset": 0,
             "y_offset": 0,
             "width": 18,
@@ -168,130 +186,283 @@ def update_screens():
         }
         convert_image(**input)
 
-        text_overlays['rank_background.gif'][i]['text'] = ranks[i][1]['tier']
-        if ranks[i][1]['tier'] == 1:
-            text_overlays['rank_background.gif'][i]['x'] += 1
+        rank_overlays.append({
+            "path": f"assets/images/overwatch/ranks/{role}_rank_icon.gif",
+            "position": rank_positions[role]
+        })
 
-    overlay_gifs(
-        background_gif="assets/images/overwatch/ranks/rank_background.gif",
-        overlays=[
-            {"path": "assets/images/overwatch/ranks/tank_rank_icon.gif", "position": (1, 11)},
-            {"path": "assets/images/overwatch/ranks/damage_rank_icon.gif", "position": (23, 11)},
-            {"path": "assets/images/overwatch/ranks/support_rank_icon.gif", "position": (45, 11)}
-        ],
-        output_gif="assets/images/overwatch/ranks/rank_background_with_ranks.gif",
-    )
-    
-    overlay_text_on_gif(
-        "assets/images/overwatch/ranks/rank_background_with_ranks.gif",
-        "screens/overwatch_rank.gif",
-        text_overlays['rank_background.gif']
-    )
-    
+        if rank.get('tier') is not None:
+            i = ['tank', 'damage', 'support'].index(role)
+            text_overlays['rank_background.gif'][i]['text'] = rank['tier']
+
+            if rank['tier'] == 1:
+                text_overlays['rank_background.gif'][i]['x'] += 1
+
+            rank_text_overlays.append(i)
+
+    if rank_overlays:
+        overlay_gifs(
+            background_gif="assets/images/overwatch/ranks/rank_background.gif",
+            overlays=rank_overlays,
+            output_gif="assets/images/overwatch/ranks/rank_background_with_ranks.gif",
+        )
+
+        overlay_text_on_gif(
+            "assets/images/overwatch/ranks/rank_background_with_ranks.gif",
+            "screens/overwatch_rank.gif",
+            [
+                text_overlays['rank_background.gif'][i]
+                for i in rank_text_overlays
+            ]
+        )
+
 
     # rankings
     hero_rankings = [
-        ["TOP-KD", overwatch_player['hero_comp_kd']], 
-        ["HRS-PLAYED", overwatch_player['hero_comp_time_played']], 
-        ["TOP-WINS", overwatch_player['hero_comp_games_won']], 
-        ["TOP-WIN%", overwatch_player['hero_comp_win_percentage']], 
-        ["KILL STREAK", overwatch_player['hero_comp_kill_streak']]
+        ["TOP-KD", overwatch_player.get('hero_comp_kd')],
+        ["HRS-PLAYED", overwatch_player.get('hero_comp_time_played')],
+        ["TOP-WINS", overwatch_player.get('hero_comp_games_won')],
+        ["TOP-WIN%", overwatch_player.get('hero_comp_win_percentage')],
+        ["KILL STREAK", overwatch_player.get('hero_comp_kill_streak')]
     ]
-    hero_ranking = hero_rankings[random.randint(0, len(hero_rankings) - 1)]
-    
-    for hero in hero_ranking[1][:3]:
+
+    hero_rankings = [
+        [name, [
+            hero for hero in ranking
+            if hero is not None
+            and hero.get('hero') is not None
+            and hero.get('value') is not None
+            and overwatch_player.get('heroes', {}).get(hero['hero']) is not None
+        ]]
+        for name, ranking in hero_rankings
+        if ranking is not None and len(ranking) > 0
+    ]
+
+    if hero_rankings:
+        hero_ranking = random.choice(hero_rankings)
+        top_heroes = hero_ranking[1][:3]
+
+        for hero in top_heroes:
+            input = {
+                "source": overwatch_player['heroes'][hero['hero']],
+                "is_url": True,
+                "name": f"overwatch/heroes/{hero['hero']}",
+                "x_offset": 0,
+                "y_offset": 0,
+                "width": 18,
+                "height": 18,
+            }
+            convert_image(**input)
+
+        positions = [(2, 7), (23, 7), (44, 7)]
+
+        overlay_gifs(
+            background_gif="assets/images/transparent_background.gif",
+            overlays=[
+                {
+                    "path": f"assets/images/overwatch/heroes/{hero['hero']}.gif",
+                    "position": positions[i]
+                }
+                for i, hero in enumerate(top_heroes)
+            ],
+            output_gif="assets/images/overwatch/heroes/hero_ranking.gif",
+        )
+
+        ranking_text = [
+            text_overlays['hero_ranking.gif'][0]
+        ]
+
+        ranking_text[0]['text'] = hero_ranking[0]
+
+        for i, hero in enumerate(top_heroes):
+            text_overlay = text_overlays['hero_ranking.gif'][i + 1]
+            text_overlay['text'] = hero['value']
+            ranking_text.append(text_overlay)
+
+        overlay_text_on_gif(
+            "assets/images/overwatch/heroes/hero_ranking.gif",
+            "screens/overwatch_hero_ranking.gif",
+            ranking_text
+        )
+
+
+    # hero profiles
+    time_played = overwatch_player.get('hero_comp_time_played')
+    games_won = overwatch_player.get('hero_comp_games_won')
+    hero_kd = overwatch_player.get('hero_comp_kd')
+
+    hero_candidates = []
+
+    if time_played and games_won and hero_kd:
+        for hero in time_played:
+            if (
+                hero is None
+                or hero.get('hero') is None
+                or hero.get('value') is None
+            ):
+                continue
+
+            hero_name = hero['hero']
+
+            if overwatch_player.get('heroes', {}).get(hero_name) is None:
+                continue
+
+            won = next(
+                (
+                    h for h in games_won
+                    if h is not None
+                    and h.get('hero') == hero_name
+                    and h.get('value') is not None
+                ),
+                None
+            )
+
+            kd = next(
+                (
+                    h for h in hero_kd
+                    if h is not None
+                    and h.get('hero') == hero_name
+                    and h.get('value') is not None
+                ),
+                None
+            )
+
+            if won is not None and kd is not None:
+                hero_candidates.append({
+                    'hero': hero_name,
+                    'time_played': hero['value'],
+                    'games_won': won['value'],
+                    'kd': kd['value']
+                })
+
+    if hero_candidates:
+        set_random_map(overwatch_player)
+
+        rand_hero = random.choice(hero_candidates)
+        rand_hero_name = rand_hero['hero']
+
+        rand_hero_stats = {
+            'hero_comp_kd': rand_hero['kd'],
+            'hero_comp_games_won': rand_hero['games_won'],
+            'hero_comp_time_played': rand_hero['time_played']
+        }
+
         input = {
-            "source": overwatch_player['heroes'][hero['hero']],
+            "source": overwatch_player['heroes'][rand_hero_name],
             "is_url": True,
-            "name": f"overwatch/heroes/{hero['hero']}",
+            "name": f"overwatch/heroes/{rand_hero_name}",
             "x_offset": 0,
             "y_offset": 0,
-            "width": 18,
-            "height": 18,
+            "width": 22,
+            "height": 22
         }
         convert_image(**input)
-    
-    overlay_gifs(
-        background_gif="assets/images/transparent_background.gif",
-        overlays=[
-            {"path": f"assets/images/overwatch/heroes/{hero_ranking[1][0]['hero']}.gif", "position": (2, 7)},
-            {"path": f"assets/images/overwatch/heroes/{hero_ranking[1][1]['hero']}.gif", "position": (23, 7)},
-            {"path": f"assets/images/overwatch/heroes/{hero_ranking[1][2]['hero']}.gif", "position": (44, 7)}
-        ],
-        output_gif="assets/images/overwatch/heroes/hero_ranking.gif",
-    )
 
-    text_overlays['hero_ranking.gif'][0]['text'] = hero_ranking[0]
-    text_overlays['hero_ranking.gif'][1]['text'] = hero_ranking[1][0]['value']
-    text_overlays['hero_ranking.gif'][2]['text'] = hero_ranking[1][1]['value']
-    text_overlays['hero_ranking.gif'][3]['text'] = hero_ranking[1][2]['value']
-        
-    overlay_text_on_gif(
-        "assets/images/overwatch/heroes/hero_ranking.gif",
-        "screens/overwatch_hero_ranking.gif",
-        text_overlays['hero_ranking.gif']
-    )
+        overlay_gifs(
+            background_gif="assets/images/overwatch/rand_map.gif",
+            overlays=[
+                {"path": f"assets/images/overwatch/heroes/{rand_hero_name}.gif", "position": (2, 8)},
+            ],
+            output_gif="assets/images/overwatch/heroes/hero_stats.gif",
+        )
 
-    #hero profiles 
-    set_random_map(overwatch_player)
+        text_overlays['hero_stats.gif'][0]['text'] = f"{text_overlays['hero_stats.gif'][0]['text']}{rand_hero_stats['hero_comp_kd']}"
+        text_overlays['hero_stats.gif'][1]['text'] = f"{text_overlays['hero_stats.gif'][1]['text']}{rand_hero_stats['hero_comp_games_won']}"
+        text_overlays['hero_stats.gif'][2]['text'] = f"{text_overlays['hero_stats.gif'][2]['text']}{rand_hero_stats['hero_comp_time_played']}"
+        text_overlays['hero_stats.gif'][3]['text'] = rand_hero_name.upper()
 
-    hero_categories = ['hero_comp_time_played', 'hero_comp_games_won', 'hero_comp_kd']
-    rand_hero_ind = random.randint(0, len(overwatch_player['hero_comp_time_played']) - 1)
-    rand_hero_name = overwatch_player['hero_comp_time_played'][rand_hero_ind]['hero']
-    rand_hero_stats = {category: overwatch_player[category][rand_hero_ind]['value'] for category in hero_categories}
+        overlay_text_on_gif(
+            "assets/images/overwatch/heroes/hero_stats.gif",
+            "screens/overwatch_hero_stats.gif",
+            text_overlays['hero_stats.gif']
+        )
 
-    input = {
-        "source": overwatch_player['heroes'][rand_hero_name],
-        "is_url": True,
-        "name": f"overwatch/heroes/{rand_hero_name}",
-        "x_offset": 0,
-        "y_offset": 0,
-        "width": 22,
-        "height": 22
-    }
-    convert_image(**input)
-
-    overlay_gifs(
-        background_gif="assets/images/overwatch/rand_map.gif",
-        overlays=[
-            {"path": f"assets/images/overwatch/heroes/{rand_hero_name}.gif", "position": (2, 8)},
-        ],
-        output_gif="assets/images/overwatch/heroes/hero_stats.gif",
-    )
-
-    text_overlays['hero_stats.gif'][0]['text'] = f"{text_overlays['hero_stats.gif'][0]['text']}{rand_hero_stats['hero_comp_kd']}"
-    text_overlays['hero_stats.gif'][1]['text'] = f"{text_overlays['hero_stats.gif'][1]['text']}{rand_hero_stats['hero_comp_games_won']}"
-    text_overlays['hero_stats.gif'][2]['text'] = f"{text_overlays['hero_stats.gif'][2]['text']}{rand_hero_stats['hero_comp_time_played']}"
-    text_overlays['hero_stats.gif'][3]['text'] = rand_hero_name.upper()
-    overlay_text_on_gif(
-        "assets/images/overwatch/heroes/hero_stats.gif",
-        "screens/overwatch_hero_stats.gif",
-        text_overlays['hero_stats.gif']
-    )
 
     # season
-    set_random_map(overwatch_player)
+    if overwatch_player.get('season') is not None:
+        set_random_map(overwatch_player)
 
-    text_overlays['overwatch_map.gif'][0]['text'] = f"SEASON: {overwatch_player['season']}"
-    overlay_text_on_gif(
-        "assets/images/overwatch/rand_map.gif",
-        "screens/overwatch_map.gif",
-        text_overlays['overwatch_map.gif']
-    )
+        text_overlays['overwatch_map.gif'][0]['text'] = f"SEASON: {overwatch_player['season']}"
+
+        overlay_text_on_gif(
+            "assets/images/overwatch/rand_map.gif",
+            "screens/overwatch_map.gif",
+            text_overlays['overwatch_map.gif']
+        )
+
 
     # stats
-    stats = [
-        ['PROT./SAVES', f"{overwatch_player['protects']}/{overwatch_player['saves']}"],
-        ['GAME-HIGH', f"KILLS: {overwatch_player['most_kills']}"],
-        ['GAME-HIGH', f"DMG: {overwatch_player['most_damage']}"],
-        ['GAME-HIGH', f"HEALS: {overwatch_player['most_healing']}"],
-        ['KILLSTREAK', f"{overwatch_player['most_killstreak']} KILLS"],
-        ['GAME-HIGH', f"AST: {overwatch_player['most_assists']}"],
-        ['WINS/GAMES', f"{overwatch_player['total_games_won']}/{overwatch_player['total_games_played']}"],
-        ['K/D', f"{overwatch_player['total_kills']} / {overwatch_player['total_deaths']}"],
-        ['MULTIKILLS', overwatch_player['total_multikills']],
-        ['TOTAL', f"{round(overwatch_player['total_time_played'] / 3600, 2)} HOURS"],
-    ]
+    stats = []
+
+    def add_stat(label, value):
+        if value is not None:
+            stats.append([label, str(value)])
+
+
+    add_stat(
+        'PROT./SAVES',
+        f"{overwatch_player['protects']}/{overwatch_player['saves']}"
+        if overwatch_player.get('protects') is not None
+        and overwatch_player.get('saves') is not None
+        else None
+    )
+
+    add_stat(
+        'GAME-HIGH',
+        f"KILLS: {overwatch_player['most_kills']}"
+        if overwatch_player.get('most_kills') is not None else None
+    )
+
+    add_stat(
+        'GAME-HIGH',
+        f"DMG: {overwatch_player['most_damage']}"
+        if overwatch_player.get('most_damage') is not None else None
+    )
+
+    add_stat(
+        'GAME-HIGH',
+        f"HEALS: {overwatch_player['most_healing']}"
+        if overwatch_player.get('most_healing') is not None else None
+    )
+
+    add_stat(
+        'KILLSTREAK',
+        f"{overwatch_player['most_killstreak']} KILLS"
+        if overwatch_player.get('most_killstreak') is not None else None
+    )
+
+    add_stat(
+        'GAME-HIGH',
+        f"AST: {overwatch_player['most_assists']}"
+        if overwatch_player.get('most_assists') is not None else None
+    )
+
+    if (
+        overwatch_player.get('total_games_won') is not None
+        and overwatch_player.get('total_games_played') is not None
+    ):
+        add_stat(
+            'WINS/GAMES',
+            f"{overwatch_player['total_games_won']}/{overwatch_player['total_games_played']}"
+        )
+
+    if (
+        overwatch_player.get('total_kills') is not None
+        and overwatch_player.get('total_deaths') is not None
+    ):
+        add_stat(
+            'K/D',
+            f"{overwatch_player['total_kills']} / {overwatch_player['total_deaths']}"
+        )
+
+    add_stat('MULTIKILLS', overwatch_player.get('total_multikills'))
+
+    if overwatch_player.get('total_time_played') is not None:
+        add_stat(
+            'TOTAL',
+            f"{round(overwatch_player['total_time_played'] / 3600, 2)} HOURS"
+        )
+
 
     right_sprites = [
         ['sprite1.gif', -3, 0],
@@ -305,27 +476,42 @@ def update_screens():
         ['sprite6.gif', 10, -8],
     ]
 
-    stats = list(zip(random.sample(stats, 3), random.sample(left_sprites, 2) + random.sample(right_sprites, 1)))
+    num_stats = min(len(stats), 3)
 
-    for i in range(3):
-        set_random_map(overwatch_player)
+    if num_stats > 0:
+        selected_stats = random.sample(stats, num_stats)
 
-        stat_num = i + 1
-        overlay_gifs(
-            background_gif=f"assets/images/overwatch/rand_map.gif",
-            overlays=[
-                {"path": f"assets/images/overwatch/{stats[i][1][0]}", "position": (stats[i][1][1] ,stats[i][1][2])},
-            ],
-            output_gif=f"assets/images/overwatch/stats{stat_num}.gif",
+        sprites = (
+            random.sample(left_sprites, min(2, num_stats))
+            + random.sample(right_sprites, max(0, num_stats - 2))
         )
 
-        text_overlays[f'overwatch_stat_{stat_num}'][0]['text'] = stats[i][0][0]
-        text_overlays[f'overwatch_stat_{stat_num}'][1]['text'] = stats[i][0][1]
-        overlay_text_on_gif(
-            f"assets/images/overwatch/stats{stat_num}.gif",
-            f"screens/overwatch_stat_{stat_num}.gif",
-            text_overlays[f'overwatch_stat_{stat_num}']
-        )
+        random.shuffle(sprites)
+
+        for i in range(num_stats):
+            set_random_map(overwatch_player)
+
+            stat_num = i + 1
+
+            overlay_gifs(
+                background_gif="assets/images/overwatch/rand_map.gif",
+                overlays=[
+                    {
+                        "path": f"assets/images/overwatch/{sprites[i][0]}",
+                        "position": (sprites[i][1], sprites[i][2])
+                    },
+                ],
+                output_gif=f"assets/images/overwatch/stats{stat_num}.gif",
+            )
+
+            text_overlays[f'overwatch_stat_{stat_num}'][0]['text'] = selected_stats[i][0]
+            text_overlays[f'overwatch_stat_{stat_num}'][1]['text'] = selected_stats[i][1]
+
+            overlay_text_on_gif(
+                f"assets/images/overwatch/stats{stat_num}.gif",
+                f"screens/overwatch_stat_{stat_num}.gif",
+                text_overlays[f'overwatch_stat_{stat_num}']
+            )
 
 if __name__ == "__main__":
     update_screens()
