@@ -110,7 +110,7 @@
         },
         {
             "visible": true,
-            "static": false,
+            "static": true,
             "screen": "screens/life_SamTygan.gif"
         },
         {
