@@ -486,8 +486,6 @@ def update_screens():
             + random.sample(right_sprites, max(0, num_stats - 2))
         )
 
-        random.shuffle(sprites)
-
         for i in range(num_stats):
             set_random_map(overwatch_player)
 
